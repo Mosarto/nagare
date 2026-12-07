@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Production image of the Nagare API.
 
-FROM oven/bun:1.4.4-slim AS base
+FROM oven/bun:1.4.5-slim AS base
 WORKDIR /app
 
 # Production dependencies only, in their own layer, so a code change does not invalidate the build cache.
