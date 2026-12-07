@@ -1,0 +1,89 @@
+.search-count {
+  padding: 0.25rem var(--gut) 0.5rem;
+  min-width: 0;
+}
+.search-count {
+  color: var(--color-tx2);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.search-count-skeleton {
+  width: min(100%, 16rem);
+  height: 1rem;
+}
+
+.notice h2 {
+  font: 900 clamp(1.5rem, 1rem + 1.6vw, 2.75rem) / var(--stamp-lh) var(--font-stamp);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.try {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.try-label {
+  margin-top: 0.75rem;
+}
+.try ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.try a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--float-line);
+  border-radius: var(--radius-pill);
+  background: var(--float);
+  color: var(--color-tx);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s;
+}
+.try a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.try .try-all {
+  color: var(--accent);
+}
+.try .try-all svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.try a svg,
+.notice .try svg {
+  box-sizing: border-box;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+.search-more {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-top: clamp(2rem, 4vw, 4rem);
+}
+.search-genres {
+  padding: 0 var(--gut) 1rem;
+  justify-items: start;
+}
+.search-genres ul {
+  justify-content: flex-start;
+}
+.search-genres .try-label {
+  margin-top: 0;
+}

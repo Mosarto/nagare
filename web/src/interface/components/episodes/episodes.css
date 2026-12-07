@@ -1,0 +1,296 @@
+.season-wrap {
+  position: relative;
+  min-width: 0;
+  margin: -0.25rem;
+}
+.season-wrap::before,
+.season-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 2.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.season-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg), transparent);
+}
+.season-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg), transparent);
+}
+.season-wrap.has-start::before,
+.season-wrap.has-end::after {
+  opacity: 1;
+}
+.season-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0.25rem;
+  scrollbar-width: none;
+}
+.season-tab {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(229 231 235 / 0.35);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-tx);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.season-tab {
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.season-tab:hover:not([aria-selected="true"]) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.season-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.season-tab[aria-selected="true"] {
+  border-color: transparent;
+  color: var(--mesh-ink);
+}
+.season-tab[aria-selected="true"]:focus-visible {
+  outline: 2px solid var(--mesh-ink);
+  outline-offset: -5px;
+}
+
+.ep-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--color-tx2);
+  font-size: 0.875rem;
+}
+.ep-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 2.75rem;
+  min-width: 7rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--float-line);
+  border-radius: var(--radius-card);
+  background-color: var(--color-s1);
+  color: var(--color-tx);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.ep-trigger svg {
+  width: 1rem;
+  height: 1rem;
+  margin-left: auto;
+  rotate: 90deg;
+}
+.ep-trigger:hover,
+.ep-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+.ep-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ep-pop {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  min-width: 10rem;
+  max-height: 18rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.375rem;
+  border: 1px solid var(--float-line);
+  border-radius: var(--radius-card);
+  background: var(--color-s1);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.5);
+  scrollbar-width: thin;
+}
+.ep-opt {
+  position: relative;
+  isolation: isolate;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-tx);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ep-opt:hover:not(.is-on) {
+  background: var(--accent-soft);
+}
+.ep-opt.is-on {
+  color: var(--mesh-ink);
+  font-weight: 700;
+}
+.ep-opt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.ep-opt.is-on:focus-visible {
+  outline-color: var(--mesh-ink);
+}
+
+.ep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.5rem 1rem;
+}
+.ep-item {
+  min-width: 0;
+}
+.ep-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  height: 100%;
+  padding: 0.5rem;
+  border-radius: 0.625rem;
+  background: var(--color-s1);
+  min-height: 2.75rem;
+}
+.ep-row {
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.ep-row:hover {
+  background: var(--color-s2);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.ep-row:active {
+  background: var(--accent-soft);
+}
+.ep-row:hover .ep-text b {
+  color: var(--accent);
+}
+.ep-row:focus-visible {
+  outline-offset: -2px;
+}
+.ep-row.current {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.ep-row.compact {
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+  gap: 0.625rem;
+}
+.ep-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--accent-soft), transparent 70%), var(--color-s3);
+}
+.ep-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ep-thumb img.loaded {
+  opacity: 1;
+}
+.ep-thumb .fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  opacity: 0.55;
+}
+.ep-thumb .fallback svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.ep-thumb .mesh-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.375rem;
+  border-radius: 0;
+  box-shadow: none;
+  background: rgb(1 1 4 / 0.7);
+}
+.ep-num {
+  position: absolute;
+  left: 0.375rem;
+  top: 0.25rem;
+  padding: 0 0.375rem;
+  border-radius: 0.375rem;
+  background: rgb(1 1 4 / 0.78);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.ep-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ep-text b {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ep-text small {
+  font-size: 0.8125rem;
+  color: var(--color-tx2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ep-text .ep-seen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.ep-seen svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}

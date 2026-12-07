@@ -1,0 +1,68 @@
+.lost {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: clamp(3rem, 12vh, 9rem) var(--gut);
+  max-width: 52rem;
+  margin: 0 auto;
+}
+.lost-code {
+  font: 900 clamp(5rem, 4rem + 9vw, 14rem) / 0.85 var(--font-stamp);
+  letter-spacing: -0.02em;
+  padding: 0.04em 0.06em;
+}
+.lost-title {
+  font: 900 clamp(1.5rem, 1rem + 1.6vw, 2.75rem) / var(--stamp-lh) var(--font-stamp);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.lost-text {
+  color: var(--color-tx2);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.lost .actions {
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.lost-art {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+.lost-art .poster {
+  width: clamp(7rem, 12vw, 11rem);
+}
+.lost-art b {
+  max-width: 28ch;
+  font-size: 1rem;
+  text-wrap: balance;
+}
+.lost-icon svg {
+  box-sizing: content-box;
+  width: 2rem;
+  height: 2rem;
+  padding: 1rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  color: var(--accent);
+}
+.lost .actions svg,
+.state .actions svg {
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+.state .live {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}

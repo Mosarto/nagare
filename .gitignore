@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+data/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

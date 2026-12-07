@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex" />
+    <title>Player de exemplo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: radial-gradient(40rem 24rem at 20% 0%, #2b2170, transparent 70%), #070a1c;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        text-align: center;
+      }
+      main {
+        display: grid;
+        gap: 0.75rem;
+        justify-items: center;
+        max-width: 28rem;
+      }
+      svg {
+        width: 4rem;
+        height: 4rem;
+        fill: none;
+        stroke: #9d8cff;
+        stroke-width: 2;
+      }
+      h1 {
+        font-size: 1.25rem;
+      }
+      p {
+        color: #b9bbd0;
+        font-size: 0.95rem;
+      }
+      code {
+        color: #f4f4f8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" />
+        <path d="M19 15l14 9-14 9z" />
+      </svg>
+      <h1>Player de exemplo</h1>
+      <p>
+        Esta página ocupa o lugar de um vídeo. O provedor de demonstração não tem mídia, então todo player abre
+        aqui. Um provedor real devolve um vídeo direto, que a API transmite, ou o endereço de um player
+        incorporável.
+      </p>
+      <p>Veja <code>docs/PROVIDERS.md</code> para escrever um.</p>
+    </main>
+  </body>
+</html>

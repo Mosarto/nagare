@@ -1,0 +1,55 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy no-referrer
+		Cross-Origin-Opener-Policy same-origin
+		Cross-Origin-Resource-Policy same-origin
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Robots-Tag "{$ROBOTS:all}"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+	}
+
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	handle /assets/* {
+		header Cache-Control "public, max-age=31536000, immutable" {
+			match status 2xx
+		}
+		file_server
+	}
+
+	handle /fonts/* {
+		header Cache-Control "public, max-age=604800" {
+			match status 2xx
+		}
+		file_server
+	}
+
+	@missingFile {
+		path_regexp \.[A-Za-z0-9]+$
+		not file
+	}
+	handle @missingFile {
+		respond "Not found" 404
+	}
+
+	handle {
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

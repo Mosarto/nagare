@@ -1,0 +1,6 @@
+[test]
+# 100% coverage of lines and functions is required. main.ts only starts the server; CI starts the built container and polls /health/live.
+coverageThreshold = { lines = 1.0, functions = 1.0 }
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["tests/**", "src/main.ts"]
+coverageReporter = ["text", "lcov"]

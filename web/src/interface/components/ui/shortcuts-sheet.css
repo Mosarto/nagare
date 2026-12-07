@@ -1,0 +1,17 @@
+.sheet-off {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--float-line);
+  border-radius: 0.75rem;
+  background: var(--color-bg);
+  color: var(--color-tx2);
+  font-size: 0.875rem;
+}
+.sheet-off a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-tx);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
