@@ -197,10 +197,10 @@ Rules:
 5. Windows only paint while visible (IntersectionObserver); the worker pauses with no window on screen or a
    hidden tab.
 6. The brand mark is `mark.svg` as a CSS mask over a window, so it follows the primary color.
-7. Text as a window (`MeshText`): `background-clip: text` over a fixed background image that the provider
-   refreshes about 8 times per second from the current frame. Use only for large display type. Caveats:
-   updates are slower than the other windows, `background-attachment: fixed` does not work on iOS Safari,
-   and with forced colors the text falls back to `CanvasText`.
+7. Text as a window (`MeshText`): `background-clip: text` over a background image stretched to the text box, which the
+   provider refreshes about 8 times per second from the current frame. Each new image is decoded before it is
+   applied and layered over the previous one, so the text never shows a gap. Use only for large display type.
+   Caveats: updates are slower than the other windows, and with forced colors the text falls back to `CanvasText`.
 8. Destructive actions are never mesh windows.
 
 The palette comes from one primary color (default `#5433eb`), stored on the device and applied before

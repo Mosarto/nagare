@@ -32,6 +32,7 @@ export function MeshProvider({
     let frame: ImageBitmap | null = null
     let lastText = 0
     let textUrl = ''
+    let staleUrl = ''
     let applied = ''
     const still = paused || matchMedia('(prefers-reduced-motion: reduce)').matches
     const root = document.documentElement
@@ -68,9 +69,21 @@ export function MeshProvider({
       scratch.toBlob((blob) => {
         if (!blob || !alive) return
         const next = URL.createObjectURL(blob)
-        root.style.setProperty('--mesh-text-image', `url(${next})`)
-        if (textUrl) URL.revokeObjectURL(textUrl)
-        textUrl = next
+        const image = new Image()
+        image.src = next
+        image.decode().then(
+          () => {
+            if (!alive) return URL.revokeObjectURL(next)
+            root.style.setProperty(
+              '--mesh-text-image',
+              textUrl ? `url(${next}), url(${textUrl})` : `url(${next})`,
+            )
+            if (staleUrl) URL.revokeObjectURL(staleUrl)
+            staleUrl = textUrl
+            textUrl = next
+          },
+          () => URL.revokeObjectURL(next),
+        )
       })
     }
 
@@ -118,6 +131,7 @@ export function MeshProvider({
       document.removeEventListener('visibilitychange', changed)
       removeEventListener('resize', measure)
       if (textUrl) URL.revokeObjectURL(textUrl)
+      if (staleUrl) URL.revokeObjectURL(staleUrl)
       root.style.removeProperty('--mesh-text-image')
       notify(control)
     }

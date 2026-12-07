@@ -294,8 +294,7 @@ button,
 .mesh-text {
   background-color: var(--accent-ring);
   background-image: var(--mesh-text-image, var(--mesh-fallback));
-  background-attachment: fixed;
-  background-size: 100vw 100vh;
+  background-size: 100% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
