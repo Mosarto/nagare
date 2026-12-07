@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build context is the repository root:  docker build -f web/Dockerfile -t nagare-web:local .
 
-FROM oven/bun:1.4.4-slim AS build
+FROM oven/bun:1.4.5-slim AS build
 WORKDIR /repo/web
 COPY web/package.json web/bun.lock ./
 RUN bun install --frozen-lockfile
