@@ -23,9 +23,9 @@
     "check": "bun run typecheck && bun run lint && bun run test"
   },
   "dependencies": {
-    "@tanstack/query-async-storage-persister": "5.108.6",
-    "@tanstack/react-query": "5.108.6",
-    "@tanstack/react-query-persist-client": "5.108.6",
+    "@tanstack/query-async-storage-persister": "5.108.7",
+    "@tanstack/react-query": "5.108.7",
+    "@tanstack/react-query-persist-client": "5.108.7",
     "@tanstack/react-router": "1.171.0",
     "idb-keyval": "6.3.0",
     "react": "19.3.1",
@@ -40,6 +40,6 @@
     "@vitejs/plugin-react": "6.3.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "vite": "8.4.2"
   }
 }
